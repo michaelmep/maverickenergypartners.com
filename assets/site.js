@@ -14,7 +14,7 @@
       e.preventDefault();
       var lines=[]; var name='';
       f.querySelectorAll('input:not([disabled]),select:not([disabled]),textarea:not([disabled])').forEach(function(i){ if(i.type==='hidden'&&i.name!=='role') return; var v=(i.value||'').trim(); if(!v) return; var lab=i.getAttribute('data-label')||i.name; if(i.name==='name') name=v; lines.push(lab+': '+v); });
-      var subj=encodeURIComponent((f.getAttribute('data-subject')||'Website inquiry')+(name?' — '+name:''));
+      var subj=encodeURIComponent((f.getAttribute('data-subject')||'Website inquiry')+(name?' - '+name:''));
       var body=encodeURIComponent(lines.join('\n')+'\n\nSent from '+location.href);
       var s=f.querySelector('.form-status'); var btn=f.querySelector('button[type=submit]');
       function msg(t){ if(s){ s.textContent=t; s.style.display='block'; } }
